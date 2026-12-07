@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kristin's Swim</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kristin's Swim">
+<meta name="theme-color" content="#f6dfe0">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#f6dfe0; --seafoam:#bfe3df; --lagoon:#6fb8b6; --deep:#1f5f6b; --abyss:#163f4a;
+    --coral:#e59a93; --ink:#24434b; --muted:#5d7d83;
+    --glass:rgba(255,255,255,.46); --glass-edge:rgba(255,255,255,.75);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:"Jost",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 60% at 85% 0%, #ffe7e3 0%, rgba(255,231,227,0) 60%),
+      radial-gradient(90% 50% at 0% 30%, #fdeef0 0%, rgba(253,238,240,0) 70%),
+      linear-gradient(180deg, var(--blush) 0%, #f3e6e4 28%, #d6ece8 58%, #9fd0cc 82%, #78b9b7 100%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .page{
+    position:relative; z-index:2; max-width:460px; margin:0 auto;
+    padding: calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 150px);
+  }
+
+  header{ text-align:center; margin-bottom:26px; }
+  .shell-mark{ width:34px; height:34px; margin:0 auto 6px; display:block; opacity:.85 }
+  h1{
+    font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:500;
+    font-size:46px; line-height:1; letter-spacing:.5px; color:var(--abyss);
+  }
+  .place{ margin-top:10px; font-size:11.5px; letter-spacing:3.2px; text-transform:uppercase; color:var(--muted); }
+  .place .dot{ display:inline-block; width:4px; height:4px; border-radius:50%; background:var(--coral); vertical-align:middle; margin:0 9px 2px }
+
+  .temps{ display:grid; gap:16px; }
+  .card{
+    position:relative; overflow:hidden; border-radius:30px;
+    background:var(--glass); border:1px solid var(--glass-edge);
+    box-shadow: 0 18px 40px -22px rgba(31,95,107,.45), inset 0 1px 0 rgba(255,255,255,.8);
+    -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  }
+  .water{
+    padding:30px 26px 34px; color:#fff; border-color:rgba(255,255,255,.55);
+    background:
+      linear-gradient(160deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.12) 55%),
+      linear-gradient(200deg, #9fd6d2 0%, #4f9ea3 55%, #24697a 100%);
+  }
+  .water .ripple{ position:absolute; left:0; width:200%; bottom:-4px; height:60px; opacity:.28; animation:drift 12s linear infinite }
+  .label{ font-size:11.5px; letter-spacing:3px; text-transform:uppercase; font-weight:500; display:flex; align-items:center; gap:8px; }
+  .label svg{ width:16px; height:16px }
+  .water .label{ color:rgba(255,255,255,.92) }
+  .big{ display:flex; align-items:flex-start; font-family:"Cormorant Garamond",Georgia,serif; font-weight:400; line-height:.9; margin-top:14px; font-variant-numeric:lining-nums; font-feature-settings:"lnum" 1; }
+  .tide-list .time{ font-variant-numeric:lining-nums; font-feature-settings:"lnum" 1 }
+  .water .big{ font-size:128px; text-shadow:0 6px 24px rgba(22,63,74,.25) }
+  .big .deg{ font-size:.38em; margin-top:.16em; margin-left:4px; font-style:italic; opacity:.9 }
+  .mood{ margin-top:12px; font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:25px; color:rgba(255,255,255,.96); }
+  .sub{ margin-top:6px; font-size:13px; font-weight:300; letter-spacing:.3px; opacity:.92 }
+
+  .air{
+    padding:24px 26px 26px; display:flex; align-items:center; justify-content:space-between; gap:14px;
+    background: linear-gradient(150deg, rgba(255,255,255,.75) 0%, rgba(255,240,236,.55) 100%);
+  }
+  .air .label{ color:var(--coral) }
+  .air .big{ font-size:84px; color:var(--abyss); margin-top:8px }
+  .air .sub{ color:var(--muted); opacity:1 }
+  .sky{ text-align:right; }
+  .sky .icon{ width:62px; height:62px; margin-left:auto }
+  .sky .cond{ margin-top:6px; font-family:"Cormorant Garamond",serif; font-style:italic; font-size:19px; color:var(--deep) }
+  .sky .wind{ margin-top:2px; font-size:12px; color:var(--muted); font-weight:300 }
+
+  .tides{ margin-top:34px; padding:22px 22px 18px; }
+  .tides-head{ display:flex; justify-content:space-between; align-items:baseline; }
+  .tides-head h2{ font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:500; font-size:26px; color:var(--abyss); }
+  .tides-head .sun{ font-size:11.5px; color:var(--muted); letter-spacing:.4px; font-weight:300 }
+  #tideChart{ display:block; width:100%; height:auto; margin:10px 0 6px; overflow:visible }
+  .tide-list{ list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:10px; margin-top:8px }
+  .tide-list li{ background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.8); border-radius:18px; padding:12px 10px 11px; text-align:center; }
+  .tide-list .kind{ font-size:10.5px; letter-spacing:2.4px; text-transform:uppercase; font-weight:500 }
+  .tide-list .high .kind{ color:var(--deep) }
+  .tide-list .low .kind{ color:var(--coral) }
+  .tide-list .time{ font-family:"Cormorant Garamond",serif; font-size:27px; line-height:1.15; color:var(--abyss); margin-top:2px }
+  .tide-list .ht{ font-size:11.5px; color:var(--muted); font-weight:300 }
+  .tide-list li.past{ opacity:.45 }
+  .none{ text-align:center; color:var(--muted); font-size:13px; padding:10px 0 }
+
+  footer{ margin-top:22px; text-align:center; font-size:11.5px; color:rgba(22,63,74,.72); font-weight:300; line-height:1.6 }
+  #refresh{
+    margin-top:10px; background:rgba(255,255,255,.55); color:var(--deep);
+    font:inherit; font-size:12px; letter-spacing:1.6px; text-transform:uppercase;
+    padding:9px 18px; border-radius:999px; border:1px solid rgba(255,255,255,.85); cursor:pointer;
+  }
+  #refresh:active{ transform:scale(.97) }
+
+  .waves{ position:fixed; left:0; right:0; bottom:0; height:140px; z-index:1; pointer-events:none; overflow:hidden }
+  .waves svg{ position:absolute; bottom:0; left:0; width:200%; height:100% }
+  .w1{ animation:drift 16s linear infinite; opacity:.6 }
+  .w2{ animation:drift 23s linear infinite reverse; opacity:.5 }
+  .w3{ animation:drift 31s linear infinite; opacity:.9 }
+  @keyframes drift{ from{ transform:translateX(0) } to{ transform:translateX(-50%) } }
+
+  .bubbles span{
+    position:fixed; bottom:-20px; border-radius:50%; z-index:1; pointer-events:none;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,.15));
+    animation:rise linear infinite;
+  }
+  @keyframes rise{ to{ transform:translateY(-105vh) translateX(20px); opacity:0 } }
+
+  .loading .big .n{ opacity:.35 }
+  .fade-in{ animation:fade .8s ease both }
+  @keyframes fade{ from{ opacity:0; transform:translateY(8px) } to{ opacity:1; transform:none } }
+  @media (prefers-reduced-motion: reduce){ .w1,.w2,.w3,.ripple,.bubbles span{ animation:none } }
+</style>
+</head>
+<body class="loading">
+
+<div class="bubbles" aria-hidden="true">
+  <span style="left:12%;width:8px;height:8px;animation-duration:14s"></span>
+  <span style="left:28%;width:5px;height:5px;animation-duration:18s;animation-delay:4s"></span>
+  <span style="left:64%;width:10px;height:10px;animation-duration:16s;animation-delay:2s"></span>
+  <span style="left:82%;width:6px;height:6px;animation-duration:20s;animation-delay:7s"></span>
+  <span style="left:46%;width:4px;height:4px;animation-duration:22s;animation-delay:10s"></span>
+</div>
+
+<main class="page">
+  <header>
+    <svg class="shell-mark" viewBox="0 0 48 48" fill="none" stroke="#e59a93" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <path d="M24 40 C10 38 6 26 8 18 C10 10 18 7 24 7 C30 7 38 10 40 18 C42 26 38 38 24 40Z"/>
+      <path d="M24 40 L24 8 M24 40 L15 11 M24 40 L33 11 M24 40 L10 19 M24 40 L38 19"/>
+      <path d="M20 40 Q24 44 28 40"/>
+    </svg>
+    <h1>Kristin's Swim</h1>
+    <div class="place">Bronte Beach<span class="dot"></span><span id="today">Sydney</span></div>
+  </header>
+
+  <section class="temps">
+    <article class="card water fade-in" aria-label="Water temperature">
+      <div class="label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg>
+        Water
+      </div>
+      <div class="big"><span class="n" id="waterTemp">--</span><span class="deg">°</span></div>
+      <div class="mood" id="waterMood">Checking the sea…</div>
+      <div class="sub" id="waterSub">&nbsp;</div>
+      <svg class="ripple" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 28 Q50 8 100 28 T200 28 T300 28 T400 28 T500 28 T600 28 T700 28 T800 28 V60 H0Z" fill="#fff"/>
+      </svg>
+    </article>
+
+    <article class="card air fade-in" style="animation-delay:.12s" aria-label="Air temperature">
+      <div>
+        <div class="label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          Air
+        </div>
+        <div class="big"><span class="n" id="airTemp">--</span><span class="deg">°</span></div>
+        <div class="sub" id="airSub">&nbsp;</div>
+      </div>
+      <div class="sky">
+        <div class="icon" id="skyIcon"></div>
+        <div class="cond" id="skyCond">&nbsp;</div>
+        <div class="wind" id="wind">&nbsp;</div>
+      </div>
+    </article>
+  </section>
+
+  <section class="card tides fade-in" style="animation-delay:.24s" aria-label="Daytime tides">
+    <div class="tides-head">
+      <h2>Today's tides</h2>
+      <div class="sun" id="sunTimes">&nbsp;</div>
+    </div>
+    <svg id="tideChart" viewBox="0 0 340 110" aria-hidden="true"></svg>
+    <ul class="tide-list" id="tideList"><li class="none" style="grid-column:1/-1">Reading the tides…</li></ul>
+  </section>
+
+  <footer>
+    <div id="updated">&nbsp;</div>
+    <button id="refresh" type="button">Refresh</button>
+  </footer>
+</main>
+
+<div class="waves" aria-hidden="true">
+  <svg class="w1" viewBox="0 0 1440 140" preserveAspectRatio="none"><path fill="#ffffff" d="M0 70 C120 40 240 40 360 70 S600 100 720 70 S960 40 1080 70 S1320 100 1440 70 V140 H0Z"/></svg>
+  <svg class="w2" viewBox="0 0 1440 140" preserveAspectRatio="none"><path fill="#f7cfd0" d="M0 88 C120 60 240 60 360 88 S600 116 720 88 S960 60 1080 88 S1320 116 1440 88 V140 H0Z"/></svg>
+  <svg class="w3" viewBox="0 0 1440 140" preserveAspectRatio="none"><path fill="#4f9ea3" d="M0 108 C120 88 240 88 360 108 S600 128 720 108 S960 88 1080 108 S1320 128 1440 108 V140 H0Z"/></svg>
+</div>
+
+<script>
+(() => {
+  // Bronte Beach, Sydney
+  const LAT = -33.9037, LON = 151.2683;
+  // A point just offshore so the ocean model returns sea values rather than land
+  const SEA_LAT = -33.904, SEA_LON = 151.272;
+  const TZ = 'Australia/Sydney';
+  // Open-Meteo gives tide height relative to mean sea level; Sydney tide tables
+  // quote heights above chart datum, which sits ~0.93 m below MSL (Fort Denison).
+  const DATUM_OFFSET = 0.93;
+  const CACHE_KEY = 'kristins-swim-v1';
+  const $ = id => document.getElementById(id);
+
+  const weatherURL = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}` +
+    `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,is_day` +
+    `&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min&timezone=${encodeURIComponent(TZ)}&forecast_days=1`;
+  const marineURL = `https://marine-api.open-meteo.com/v1/marine?latitude=${SEA_LAT}&longitude=${SEA_LON}` +
+    `&current=sea_surface_temperature,wave_height&minutely_15=sea_level_height_msl&cell_selection=sea` +
+    `&timezone=${encodeURIComponent(TZ)}&forecast_days=2`;
+
+  // All API times are Sydney local, e.g. "2026-12-07T10:45". Work in minutes since local midnight.
+  const toMin = iso => { const [h, m] = iso.split('T')[1].split(':').map(Number); return h * 60 + m; };
+  const localMs = iso => Date.parse(iso + ':00Z'); // naive local, only used for differences
+  const fmtTime = mins => {
+    let h = Math.floor(mins / 60), m = Math.round(mins % 60);
+    if (m === 60) { h++; m = 0; }
+    const ap = h % 24 >= 12 ? 'pm' : 'am';
+    return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')}${ap}`;
+  };
+  const sydneyNowMin = () => {
+    const p = new Intl.DateTimeFormat('en-AU', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    return (+p.find(x => x.type === 'hour').value % 24) * 60 + +p.find(x => x.type === 'minute').value;
+  };
+  const compass = d => ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(d / 22.5) % 16];
+
+  const waterMood = t =>
+    t < 16 ? 'Bracing — very brave' :
+    t < 18 ? 'Crisp & invigorating' :
+    t < 19.5 ? 'Fresh & lovely' :
+    t < 21 ? 'Beautifully refreshing' :
+    t < 22.5 ? 'Silky & inviting' :
+    t < 24 ? 'Warm as a hug' : 'Like a warm bath';
+
+  const sky = code =>
+    code === 0 ? ['Clear skies', 'sun'] :
+    code <= 2 ? ['Partly cloudy', 'partly'] :
+    code === 3 ? ['Overcast', 'cloud'] :
+    code <= 48 ? ['Misty', 'cloud'] :
+    (code <= 67 || (code >= 80 && code <= 82)) ? ['Showers', 'rain'] :
+    code <= 77 ? ['Cold & wintry', 'cloud'] : ['Stormy', 'storm'];
+
+  const skyIcon = (kind, isDay) => {
+    const sun = isDay
+      ? `<circle cx="26" cy="24" r="10" fill="#f8c9a8"/><g stroke="#f2b08f" stroke-width="2" stroke-linecap="round"><path d="M26 6v4M26 38v4M8 24h4M40 24h4M13 11l3 3M36 34l3 3M13 37l3-3M36 14l3-3"/></g>`
+      : `<path d="M32 12a12 12 0 1 0 8 20 10 10 0 0 1-8-20z" fill="#e9d6e6"/>`;
+    const cloud = (x = 0, y = 0, fill = '#ffffff') =>
+      `<path transform="translate(${x} ${y})" d="M20 46h24a9 9 0 0 0 0-18 13 13 0 0 0-25-3 10 10 0 0 0 1 21z" fill="${fill}" stroke="#bfe3df" stroke-width="1.5"/>`;
+    const drops = `<g stroke="#6fb8b6" stroke-width="2.2" stroke-linecap="round"><path d="M26 52l-2 6M34 52l-2 6M42 52l-2 6"/></g>`;
+    const inner =
+      kind === 'sun' ? sun :
+      kind === 'partly' ? sun + cloud(4, 6) :
+      kind === 'rain' ? cloud(0, -2) + drops :
+      kind === 'storm' ? cloud(0, -2, '#e8eef0') + `<path d="M34 50l-5 8h6l-4 7" stroke="#e59a93" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` :
+      cloud(0, 0);
+    return `<svg viewBox="0 0 64 64" width="62" height="62">${inner}</svg>`;
+  };
+
+  // High/low tides = turning points of the 15-minute height series, refined with a parabola fit.
+  const findTides = (times, heights, dayStartMs) => {
+    const out = [];
+    for (let i = 1; i < heights.length - 1; i++) {
+      const a = heights[i - 1], b = heights[i], c = heights[i + 1];
+      if (a == null || b == null || c == null) continue;
+      const isHigh = b >= a && b > c, isLow = b <= a && b < c;
+      if (!isHigh && !isLow) continue;
+      const denom = a - 2 * b + c;
+      const off = denom !== 0 ? 0.5 * (a - c) / denom : 0;
+      out.push({
+        type: isHigh ? 'high' : 'low',
+        min: (localMs(times[i]) - dayStartMs) / 60000 + off * 15,
+        h: b - 0.25 * (a - c) * off,
+      });
+    }
+    return out.filter((x, i, arr) => i === 0 || Math.abs(x.h - arr[i - 1].h) > 0.08);
+  };
+
+  function render({ w, m, fetchedAt }) {
+    const today = w.daily.time[0];
+    $('today').textContent = new Date(today + 'T12:00:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    const sst = m.current.sea_surface_temperature;
+    $('waterTemp').textContent = sst != null ? sst.toFixed(1) : '--';
+    $('waterMood').textContent = sst != null ? waterMood(sst) : 'No reading right now';
+    const wh = m.current.wave_height;
+    $('waterSub').textContent = wh != null ? `Waves around ${wh.toFixed(1)} m` : '';
+
+    const c = w.current;
+    $('airTemp').textContent = Math.round(c.temperature_2m);
+    $('airSub').textContent = `Feels ${Math.round(c.apparent_temperature)}° · H ${Math.round(w.daily.temperature_2m_max[0])}° L ${Math.round(w.daily.temperature_2m_min[0])}°`;
+    const [cond, kind] = sky(c.weather_code);
+    $('skyCond').textContent = cond;
+    $('skyIcon').innerHTML = skyIcon(kind, c.is_day !== 0);
+    $('wind').textContent = `${compass(c.wind_direction_10m)} wind ${Math.round(c.wind_speed_10m)} km/h`;
+
+    const sunrise = toMin(w.daily.sunrise[0]), sunset = toMin(w.daily.sunset[0]);
+    $('sunTimes').textContent = `Sun ${fmtTime(sunrise)} – ${fmtTime(sunset)}`;
+
+    const times = m.minutely_15.time, hts = m.minutely_15.sea_level_height_msl;
+    const dayStart = localMs(today + 'T00:00');
+    const daytime = findTides(times, hts, dayStart).filter(x => x.min >= sunrise && x.min <= sunset);
+    const now = sydneyNowMin();
+
+    $('tideList').innerHTML = daytime.length
+      ? daytime.map(x => `
+        <li class="${x.type}${x.min < now ? ' past' : ''}">
+          <div class="kind">${x.type === 'high' ? 'High' : 'Low'}</div>
+          <div class="time">${fmtTime(x.min)}</div>
+          <div class="ht">${(x.h + DATUM_OFFSET).toFixed(1)} m</div>
+        </li>`).join('')
+      : '<li class="none" style="grid-column:1/-1">No turning tides in daylight today</li>';
+
+    drawChart({ times, hts, dayStart, sunrise, sunset, now, tides: daytime });
+
+    const at = new Date(fetchedAt).toLocaleTimeString('en-AU', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+    $('updated').textContent = `Updated ${at} · forecast data from Open-Meteo`;
+    document.body.classList.remove('loading');
+  }
+
+  function drawChart({ times, hts, dayStart, sunrise, sunset, now, tides }) {
+    const W = 340, H = 110, padX = 6, top = 16, bottom = 92;
+    const x0 = Math.max(0, sunrise - 60), x1 = Math.min(1440, sunset + 60);
+    const pts = [];
+    for (let i = 0; i < times.length; i++) {
+      const mn = (localMs(times[i]) - dayStart) / 60000;
+      if (mn >= x0 && mn <= x1 && hts[i] != null) pts.push([mn, hts[i]]);
+    }
+    const svg = $('tideChart');
+    if (pts.length < 2) { svg.innerHTML = ''; return; }
+    const ys = pts.map(p => p[1]);
+    const lo = Math.min(...ys) - 0.15, hi = Math.max(...ys) + 0.15;
+    const X = mn => padX + (mn - x0) / (x1 - x0) * (W - 2 * padX);
+    const Y = h => bottom - (h - lo) / (hi - lo) * (bottom - top);
+
+    let d = `M${X(pts[0][0]).toFixed(1)} ${Y(pts[0][1]).toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) {
+      const pa = pts[i - 1], pb = pts[i], mx = (X(pa[0]) + X(pb[0])) / 2;
+      d += ` C${mx.toFixed(1)} ${Y(pa[1]).toFixed(1)} ${mx.toFixed(1)} ${Y(pb[1]).toFixed(1)} ${X(pb[0]).toFixed(1)} ${Y(pb[1]).toFixed(1)}`;
+    }
+    const area = `${d} L${X(pts.at(-1)[0]).toFixed(1)} ${bottom + 8} L${X(pts[0][0]).toFixed(1)} ${bottom + 8}Z`;
+
+    let nowH = null;
+    if (now >= x0 && now <= x1) {
+      for (let i = 1; i < pts.length; i++) if (pts[i][0] >= now) {
+        const f = (now - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]);
+        nowH = pts[i - 1][1] + f * (pts[i][1] - pts[i - 1][1]); break;
+      }
+    }
+    const hours = [];
+    for (let h = Math.ceil(x0 / 180) * 180; h <= x1; h += 180) hours.push(h);
+
+    svg.innerHTML = `
+      <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6fb8b6" stop-opacity=".55"/><stop offset="1" stop-color="#bfe3df" stop-opacity=".1"/>
+      </linearGradient></defs>
+      <rect x="${X(x0)}" y="${top - 8}" width="${X(sunrise) - X(x0)}" height="${bottom - top + 16}" fill="#163f4a" opacity=".07" rx="4"/>
+      <rect x="${X(sunset)}" y="${top - 8}" width="${X(x1) - X(sunset)}" height="${bottom - top + 16}" fill="#163f4a" opacity=".07" rx="4"/>
+      <path d="${area}" fill="url(#tg)"/>
+      <path d="${d}" fill="none" stroke="#1f5f6b" stroke-width="2" stroke-linecap="round"/>
+      ${tides.map(t => `<circle cx="${X(t.min)}" cy="${Y(t.h)}" r="4" fill="${t.type === 'high' ? '#1f5f6b' : '#e59a93'}" stroke="#fff" stroke-width="1.5"/>`).join('')}
+      ${nowH != null ? `
+        <line x1="${X(now)}" x2="${X(now)}" y1="${top - 4}" y2="${bottom + 8}" stroke="#e59a93" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <circle cx="${X(now)}" cy="${Y(nowH)}" r="5.5" fill="#fff" stroke="#e59a93" stroke-width="2"/>
+        <text x="${Math.min(W - 16, Math.max(16, X(now)))}" y="${top - 7}" text-anchor="middle" font-size="9" fill="#e59a93" font-family="Jost" letter-spacing="1.5">NOW</text>` : ''}
+      ${hours.map(h => `<text x="${X(h)}" y="${H - 2}" text-anchor="middle" font-size="9" fill="#5d7d83" font-family="Jost">${fmtTime(h).replace(':00', '')}</text>`).join('')}
+    `;
+  }
+
+  async function load() {
+    const btn = $('refresh');
+    btn.textContent = 'Refreshing…';
+    try {
+      const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+      const [w, m] = await Promise.all([get(weatherURL), get(marineURL)]);
+      const data = { w, m, fetchedAt: Date.now() };
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (_) {}
+      render(data);
+    } catch (e) {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) {
+        render(JSON.parse(cached));
+        $('updated').textContent += ' · offline, showing last reading';
+      } else {
+        $('waterMood').textContent = 'Couldn’t reach the sea report';
+        $('updated').textContent = 'Check your connection and tap refresh';
+      }
+    } finally {
+      btn.textContent = 'Refresh';
+    }
+  }
+
+  const cached = localStorage.getItem(CACHE_KEY);
+  if (cached) { try { render(JSON.parse(cached)); } catch (_) {} }
+  load();
+  $('refresh').addEventListener('click', load);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+  setInterval(load, 20 * 60 * 1000);
+})();
+</script>
+</body>
+</html>

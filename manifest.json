@@ -1,0 +1,11 @@
+{
+  "name": "Kristin's Swim",
+  "short_name": "Swim",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6dfe0",
+  "theme_color": "#f6dfe0",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
