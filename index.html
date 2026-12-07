@@ -296,7 +296,7 @@
     $('today').textContent = new Date(today + 'T12:00:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
 
     const sst = m.current.sea_surface_temperature;
-    $('waterTemp').textContent = sst != null ? sst.toFixed(1) : '--';
+    $('waterTemp').textContent = sst != null ? Math.round(sst) : '--';
     $('waterMood').textContent = sst != null ? waterMood(sst) : 'No reading right now';
     const wh = m.current.wave_height;
     $('waterSub').textContent = wh != null ? `Waves around ${wh.toFixed(1)} m` : '';
